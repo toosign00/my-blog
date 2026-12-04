@@ -217,5 +217,7 @@ test('sends security headers on pages, feeds and API responses', async ({ page, 
     expect(headers['x-frame-options'], path).toBe('SAMEORIGIN');
     expect(headers['x-content-type-options'], path).toBe('nosniff');
     expect(headers['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
+    expect(headers['permissions-policy'], path).toBe('camera=(), microphone=(), geolocation=()');
+    expect(headers['x-powered-by'], path).toBeUndefined();
   }
 });
