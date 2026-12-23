@@ -41,6 +41,7 @@ export const Toc = ({ items }: TocProps) => {
 
   return (
     <nav
+      data-action='toc_click'
       aria-label='Table of contents'
       className='subtle-scrollbar toc-panel hidden overflow-y-auto desktop:block'
     >

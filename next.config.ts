@@ -24,7 +24,7 @@ const contentSecurityPolicy = [
   "font-src 'self' https://cdn.jsdelivr.net",
   // Link preview thumbnails and favicons come from arbitrary sites.
   "img-src 'self' data: https:",
-  "connect-src 'self' https://files.toosign.me",
+  `connect-src 'self' https://files.toosign.me${process.env.NEXT_PUBLIC_POSTHOG_KEY ? ' https://us.i.posthog.com' : ''}`,
   "media-src 'self' https://files.toosign.me",
   'frame-src https://giscus.app',
   "object-src 'none'",
@@ -58,6 +58,13 @@ const nextConfig: NextConfig = {
   async headers() {
     const isProd = process.env.NODE_ENV === 'production';
     return [
+      {
+        source: '/console/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      },
       {
         source: '/(.*)',
         headers: securityHeaders,

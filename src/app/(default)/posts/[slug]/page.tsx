@@ -85,7 +85,9 @@ const PostPage = async ({ params }: PostPageProps) => {
 
       <article>
         <Header {...post} viewCounter={<ViewCounter pathname={pathname} />} />
-        <MDXContent />
+        <div data-post-body>
+          <MDXContent />
+        </div>
 
         {post.comments && <Giscus className='mt-14' />}
 

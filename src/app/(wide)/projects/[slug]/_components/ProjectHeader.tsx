@@ -51,6 +51,7 @@ const ProjectActionLinks = ({ repository, docs, url }: ProjectActionLinksProps) 
     <div className='mt-8 flex flex-wrap gap-2'>
       {repository && (
         <a
+          data-action='project_link_click'
           className={PROJECT_LINK_CLASS}
           href={repository}
           rel='noopener noreferrer'
@@ -62,14 +63,26 @@ const ProjectActionLinks = ({ repository, docs, url }: ProjectActionLinksProps) 
       )}
 
       {docs && (
-        <a className={PROJECT_LINK_CLASS} href={docs} rel='noopener noreferrer' target='_blank'>
+        <a
+          data-action='project_link_click'
+          className={PROJECT_LINK_CLASS}
+          href={docs}
+          rel='noopener noreferrer'
+          target='_blank'
+        >
           <FileText size={ICON_SIZE.sm} />
           문서 보기
         </a>
       )}
 
       {url && (
-        <a className={PROJECT_LINK_CLASS} href={url} rel='noopener noreferrer' target='_blank'>
+        <a
+          data-action='project_link_click'
+          className={PROJECT_LINK_CLASS}
+          href={url}
+          rel='noopener noreferrer'
+          target='_blank'
+        >
           <ExternalLink size={ICON_SIZE.sm} />
           배포 사이트
         </a>

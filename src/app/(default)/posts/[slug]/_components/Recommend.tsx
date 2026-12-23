@@ -7,7 +7,11 @@ interface RecommendProps {
 
 export const Recommend = ({ posts }: RecommendProps) => {
   return (
-    <section aria-labelledby='recommendation-heading' className='column gap-6'>
+    <section
+      data-action='recommend_click'
+      aria-labelledby='recommendation-heading'
+      className='column gap-6'
+    >
       <h3 className='section-heading text-primary' id='recommendation-heading'>
         Check them out
       </h3>

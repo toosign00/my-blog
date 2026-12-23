@@ -1,11 +1,9 @@
 import '@/styles/index.css';
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import type { PropsWithChildren } from 'react';
 import type { Person, WebSite, WithContext } from 'schema-dts';
 import JsonLd from '@/components/JsonLd';
-import { Layout } from '@/components/layout/Root';
+import { SiteShell } from '@/components/layout/SiteShell';
 import { AppProviders } from '@/components/providers/AppProviders';
 import { METADATA } from '@/constants/metadata.constants';
 import { GeistMono } from '@/styles/tokens/fonts';
@@ -50,10 +48,8 @@ const RootLayout = ({ children }: PropsWithChildren) => {
         <JsonLd data={websiteSchema} />
         <JsonLd data={personSchema} />
         <AppProviders>
-          <Layout>{children}</Layout>
+          <SiteShell>{children}</SiteShell>
         </AppProviders>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

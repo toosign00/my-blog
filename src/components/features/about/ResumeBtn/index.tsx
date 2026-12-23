@@ -29,6 +29,7 @@ export const ResumeDownloadButton = ({
   return (
     <button
       type='button'
+      data-action='resume_click'
       onClick={handleClick}
       className={twMerge('relative', className)}
       {...props}

@@ -41,6 +41,8 @@ export const ContactButtons = () => {
         if (contact.type === 'copy') {
           return (
             <button
+              data-action='contact_click'
+              data-channel={contact.icon}
               key={contact.label}
               type='button'
               onClick={() => void handleCopy(contact.value, contact.copyType)}
@@ -55,6 +57,8 @@ export const ContactButtons = () => {
 
         return (
           <a
+            data-action='contact_click'
+            data-channel={contact.icon}
             key={contact.label}
             href={contact.href}
             target='_blank'
